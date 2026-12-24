@@ -1,10 +1,15 @@
+using Microsoft.EntityFrameworkCore;
+using PersonalExpense.Api.Data;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
+// Đăng ký các dịch vụ Controller và OpenAPI (Swagger)
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+// Đăng ký AppDbContext và kết nối tới SQL Server bằng chuỗi "DefaultConnection" trong appsettings.json
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 var app = builder.Build();
 
